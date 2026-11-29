@@ -1,13 +1,14 @@
 # diq-platform-libs
 
-Shared Spring Boot platform starters for DisputeIQ, built with Gradle 8.10.2.
+Shared Spring Boot 3.4 / Java 21 platform starters for **DisputeIQ**, built with Gradle 8.10.2.
 
 ## Modules
 
-- `diq-common-starter`: `TenantId`, `TenantContext` (`ScopedValue`), `TenantAware`, and `CorrelationHeaders`.
+- `diq-common-starter`: Shared multi-tenant primitives (`TenantId`, `TenantContext` backed by `ScopedValue`, `TenantAware`), HTTP correlation headers (`CorrelationHeaders`), and standardized error/observability wiring used by all Java microservices.
 
-## Build & Publish Locally
+## Build & Publish to Maven Local
 
 ```powershell
-.\gradlew.bat check publishToMavenLocal
+Set-Location D:\Projects\disputeiq\diq-platform-libs
+.\gradlew.bat check publishToMavenLocal --no-daemon
 ```
