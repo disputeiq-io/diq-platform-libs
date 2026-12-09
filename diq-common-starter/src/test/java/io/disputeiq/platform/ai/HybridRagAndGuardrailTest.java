@@ -61,11 +61,11 @@ class HybridRagAndGuardrailTest {
     @Test
     void groundednessJudgeAndTenantTokenBudgetEnforceResponsibleAiControls() {
         GroundednessJudge judge = new GroundednessJudge(new PiiRedactor());
-        Set<String> allowed = Set.of("RULE-VISA-10.4-CE30", "RULE-VISA-13.1-POD");
+        Set<String> allowed = Set.of("RULE-CN-10.4-CE30", "RULE-CN-13.1-POD");
 
         GroundednessJudge.Judgment valid =
                 judge.evaluate(
-                        "Representment valid under [RULE-VISA-10.4-CE30] with masked card ****-****-****-1111.",
+                        "Representment valid under [RULE-CN-10.4-CE30] with masked card ****-****-****-1111.",
                         allowed);
         assertThat(valid.passed()).isTrue();
         assertThat(valid.citationPrecision()).isEqualTo(1.0d);
@@ -79,7 +79,7 @@ class HybridRagAndGuardrailTest {
 
         GroundednessJudge.Judgment leakedPan =
                 judge.evaluate(
-                        "Representment under [RULE-VISA-10.4-CE30] for card 4111-1111-1111-1111.",
+                        "Representment under [RULE-CN-10.4-CE30] for card 4111-1111-1111-1111.",
                         allowed);
         assertThat(leakedPan.passed()).isFalse();
         assertThat(leakedPan.piiClean()).isFalse();
